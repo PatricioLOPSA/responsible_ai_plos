@@ -17,6 +17,7 @@ The repository has no version tags, so all changes are listed under Unreleased.
 - GRCh38 Miami plots for all chromosomes and chromosome 19 (`code/make_miami_grch38.py`).
 - Gene-labelled Miami plot (`code/make_miami_annotated.py`) with greedy peak selection and nearest protein-coding gene from GENCODE v50 (`code/miami/annotate.py`).
 - Unit tests for the conversion, layout and annotation code, using fictional fixtures (`tests/`).
+- GitHub Actions workflow that runs the unit tests on push and pull request (`.github/workflows/tests.yml`).
 - `AGENTS.md` making `spec/spec.md` the source of truth for intended behaviour.
 
 ### Changed
