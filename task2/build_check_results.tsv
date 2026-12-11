@@ -1,0 +1,5 @@
+study	reference	eligible	hits	misses	hit_fraction	chance_expectation
+CAS	hg19	8990	8990	0	1.0000	0.4989
+CAS	hg38	8990	4519	4471	0.5027	0.4989
+IHD	hg19	10414	5199	5215	0.4992	0.4984
+IHD	hg38	10414	10414	0	1.0000	0.4984
