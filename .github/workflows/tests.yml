@@ -1,0 +1,31 @@
+name: tests
+
+# Runs the unit tests in tests/ on every push and pull request.
+# Uses only fictional fixtures: no GWAS, GENCODE or chain files are needed.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pandas numpy matplotlib pytest
+
+      # The liftOver end-to-end test is skipped when UCSC liftOver is not on PATH,
+      # as it is on the GitHub-hosted runner. -rs prints the skip reason in the log.
+      - name: Run unit tests
+        run: python -m pytest tests -v -rs
