@@ -6,7 +6,9 @@ import sys
 import pandas as pd
 
 gwas_path, mapped_path, unmapped_path, out_path, out_unmapped = sys.argv[1:6]
-gwas = pd.read_csv(gwas_path, sep="\t", dtype={"chromosome": str})
+# Read every column as text so untouched columns are written back exactly as they were
+# (no float re-formatting such as "128" -> "128.0", and no NA rewriting).
+gwas = pd.read_csv(gwas_path, sep="\t", dtype=str, keep_default_na=False, na_filter=False)
 
 cols = ["chrom", "start", "end", "name", "score", "strand"]
 mapped = pd.read_csv(mapped_path, sep="\t", header=None, names=cols).set_index("name")
